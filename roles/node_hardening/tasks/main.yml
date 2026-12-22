@@ -1,0 +1,41 @@
+---
+- name: Harden SSH daemon configuration
+  ansible.builtin.copy:
+    dest: /etc/ssh/sshd_config.d/99-hardening.conf
+    mode: "0644"
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      X11Forwarding no
+      MaxAuthTries 3
+  notify: Restart sshd
+
+- name: Apply Kubernetes node sysctl hardening
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/99-k8s-hardening.conf
+    mode: "0644"
+    content: |
+      net.ipv4.conf.all.rp_filter=1
+      net.ipv4.conf.default.rp_filter=1
+      net.ipv4.tcp_syncookies=1
+      kernel.panic=10
+      kernel.panic_on_oops=1
+  notify: Reload sysctl
+
+- name: Ensure containerd certs.d directory exists
+  ansible.builtin.file:
+    path: "/etc/containerd/certs.d/{{ item.prefix }}"
+    state: directory
+    mode: "0755"
+  loop: "{{ containerd_registries_mirrors | default([]) }}"
+
+- name: Configure containerd pull-through mirror hosts.toml
+  ansible.builtin.copy:
+    dest: "/etc/containerd/certs.d/{{ item.prefix }}/hosts.toml"
+    mode: "0644"
+    content: |
+      server = "https://{{ item.prefix }}"
+      [host."{{ item.mirrors[0].host }}"]
+        capabilities = ["pull", "resolve"]
+  loop: "{{ containerd_registries_mirrors | default([]) }}"

@@ -1,0 +1,20 @@
+[Unit]
+Description=Semaphore UI Automation Control Plane
+Documentation=https://semaphoreui.com/docs
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=semaphore
+Group=semaphore
+WorkingDirectory=/var/lib/semaphore
+Environment=HOME=/var/lib/semaphore
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/local/bin/semaphore server --config /var/lib/semaphore/config.json
+Restart=on-failure
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

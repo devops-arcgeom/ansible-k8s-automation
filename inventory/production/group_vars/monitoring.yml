@@ -1,0 +1,5 @@
+---
+node_labels:
+  node-role.kubernetes.io/monitoring: ""
+node_taints:
+  - "node-role.kubernetes.io/monitoring=:NoSchedule"

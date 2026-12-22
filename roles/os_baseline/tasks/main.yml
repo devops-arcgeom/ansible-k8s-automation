@@ -1,0 +1,42 @@
+---
+- name: Install base Kubernetes node prerequisites
+  ansible.builtin.apt:
+    name: "{{ os_baseline_packages }}"
+    state: present
+    update_cache: true
+
+- name: Disable swap immediately for kubelet
+  ansible.builtin.command: swapoff -a
+  changed_when: false
+
+- name: Remove swap entries from /etc/fstab
+  ansible.builtin.lineinfile:
+    path: /etc/fstab
+    regexp: '\sswap\s'
+    state: absent
+
+- name: Persist required Kubernetes kernel modules
+  ansible.builtin.copy:
+    dest: /etc/modules-load.d/99-kubernetes.conf
+    mode: "0644"
+    content: |
+      {% for mod in os_baseline_kernel_modules %}
+      {{ mod }}
+      {% endfor %}
+  notify: Reload kernel modules
+
+- name: Configure Kubernetes networking sysctl parameters
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/99-kubernetes-cri.conf
+    mode: "0644"
+    content: |
+      net.bridge.bridge-nf-call-iptables  = 1
+      net.bridge.bridge-nf-call-ip6tables = 1
+      net.ipv4.ip_forward                 = 1
+  notify: Reload sysctl
+
+- name: Ensure chrony time sync is enabled and running
+  ansible.builtin.systemd:
+    name: chrony
+    enabled: true
+    state: started

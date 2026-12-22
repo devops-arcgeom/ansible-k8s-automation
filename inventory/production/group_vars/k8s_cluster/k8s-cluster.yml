@@ -1,0 +1,28 @@
+---
+kube_network_plugin: calico
+kube_service_addresses: 10.233.0.0/18
+kube_pods_subnet: 10.233.64.0/18
+kube_network_node_prefix: 24
+
+kube_proxy_mode: ipvs
+cluster_name: cluster.internal.example.com
+dns_domain: "{{ cluster_name }}"
+
+# NodeLocalDNS with split-horizon forwarding for private infrastructure zones
+enable_nodelocaldns: true
+enable_nodelocaldns_secondary: true
+nodelocaldns_ip: 169.254.25.10
+nodelocaldns_external_zones:
+  - zones:
+      - internal.example.com:53
+    nameservers:
+      - 10.0.0.53
+    cache: 30
+
+# Graceful shutdown & automated certificate rotation
+kubelet_shutdown_grace_period: 45s
+kubelet_shutdown_grace_period_critical_pods: 15s
+kube_controller_terminated_pod_gc_threshold: 10
+auto_renew_certificates: true
+auto_renew_certificates_systemd_calendar: "Mon *-*-1,2,3,4,5,6,7 03:00:00"
+image_pull_progress_timeout: 5m

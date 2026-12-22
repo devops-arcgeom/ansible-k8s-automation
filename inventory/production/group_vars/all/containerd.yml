@@ -1,0 +1,20 @@
+---
+container_manager: containerd
+
+# Pull-through registry mirrors configured via containerd 2.x certs.d
+containerd_registries_mirrors:
+  - prefix: docker.io
+    mirrors:
+      - host: https://registry.internal.example.com:8082
+        capabilities: ["pull", "resolve"]
+        skip_verify: false
+  - prefix: registry.k8s.io
+    mirrors:
+      - host: https://registry.internal.example.com:8083
+        capabilities: ["pull", "resolve"]
+        skip_verify: false
+  - prefix: ghcr.io
+    mirrors:
+      - host: https://registry.internal.example.com:8086
+        capabilities: ["pull", "resolve"]
+        skip_verify: false

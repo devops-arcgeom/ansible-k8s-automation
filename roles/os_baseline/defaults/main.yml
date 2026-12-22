@@ -1,0 +1,12 @@
+---
+os_baseline_packages:
+  - curl
+  - jq
+  - chrony
+  - ipset
+  - conntrack
+  - socat
+
+os_baseline_kernel_modules:
+  - overlay
+  - br_netfilter

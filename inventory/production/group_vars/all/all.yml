@@ -1,0 +1,7 @@
+---
+ansible_user: ops
+ansible_become: true
+ansible_become_user: root
+
+ntp_enabled: true
+timezone: UTC

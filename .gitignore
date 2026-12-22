@@ -1,0 +1,17 @@
+# Ansible
+*.retry
+.ansible/
+
+# Secrets & Keys
+kubeconfig
+*.kubeconfig
+*.pem
+*.key
+*.crt
+.env
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp

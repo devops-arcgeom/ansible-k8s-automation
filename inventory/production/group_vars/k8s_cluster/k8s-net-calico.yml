@@ -1,0 +1,9 @@
+---
+# Pure BGP mesh inside a single L2 domain — zero VXLAN/IPIP overhead, full MTU 1500
+calico_network_backend: bird
+calico_vxlan_mode: 'Never'
+calico_ipip_mode: 'Never'
+calico_pool_blocksize: 26
+
+calico_node_livenessprobe_timeout: 30
+calico_node_readinessprobe_timeout: 30
