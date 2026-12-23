@@ -46,12 +46,12 @@
 
 Turns blank Linux servers into a **hardened, role-isolated bare-metal Kubernetes cluster** powering **[onprem-kubernetes-platform ←](https://github.com/devops-arcgeom/onprem-kubernetes-platform)** — repeatable from day 1 through day-2 scaling.
 
-| Challenge | Before | **After (Measured Impact)** |
-| :--- | :--- | :--- |
-| **Tunnel Overhead** | VXLAN/IPIP shrinks MTU &amp; burns CPU | **Full 1500 MTU** native L2 via Calico BGP (bird) |
-| **Slow Node Expansion** | Full cluster rebuild per new server | **~2 min scale-out** via limited Kubespray scale run |
-| **Snowflake Nodes** | Manual SSH, sysctl &amp; containerd edits | **100% idempotent roles** converge every server identically |
-| **Loose SSH Keys** | Playbooks run from laptops | **Central Semaphore UI** with RBAC &amp; encrypted Key Store |
+| Area | Result |
+| :--- | :--- |
+| **Tunnel Overhead** | **Full 1500 MTU** native L2 via Calico BGP (bird) |
+| **Slow Node Expansion** | **~2 min scale-out** via limited Kubespray scale run |
+| **Snowflake Nodes** | **100% idempotent roles** converge every server identically |
+| **Loose SSH Keys** | **Central Semaphore UI** with RBAC &amp; encrypted Key Store |
 
 > 🏢 Topic: **on-prem** — zero cloud lock-in.
 
@@ -60,26 +60,15 @@ Turns blank Linux servers into a **hardened, role-isolated bare-metal Kubernetes
 <a id="features"></a>
 ## ✨ Key Features
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
 ### 🌐 High-Speed K8s Defaults
 * **Dual-network inventory** separating management DNS from L2 cluster IPs
 * **Calico BGP + IPVS proxy** with VXLAN and IPIP explicitly disabled
 * **Split-horizon NodeLocalDNS** resolving private domains reliably
 
-</td>
-<td valign="top" width="50%">
-
 ### 🛡️ Hardening &amp; Control Plane
 * **os_baseline role:** swap off, overlay/br_netfilter modules, CRI sysctl &amp; chrony
 * **node_hardening role:** locked-down SSH, rp_filter, syncookies &amp; containerd mirrors
 * **Semaphore UI (systemd):** unprivileged user, UMask 0077 &amp; audit trail
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -92,7 +81,7 @@ Turns blank Linux servers into a **hardened, role-isolated bare-metal Kubernetes
 4. **Verify &amp; operate** through Semaphore UI with centralized logs and encrypted keys.
 
 ```mermaid
-flowchart LR
+flowchart TD
     SEM["Semaphore UI\n(RBAC · Key Store)"] --> ANS["Ansible\n(os_baseline · node_hardening)"]
     ANS --> CP["k8s-cp\nControl Plane"]
     ANS --> N["k8s-i1 · k8s-m1 · k8s-w1\nRole-Tainted Nodes"]
@@ -104,47 +93,21 @@ flowchart LR
 <a id="security"></a>
 ## 🛡️ Security &amp; Reliability
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
-### 🔑 Locked-Down SSH
-Disables root login, passwords, and X11 forwarding with MaxAuthTries set to 3.
-
-</td>
-<td valign="top" width="50%">
-
-### 🛡️ Network &amp; Kernel Tuning
-Enforces rp_filter, tcp_syncookies, and clean panic-recovery reboot timers.
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-### 🔒 Hardened Semaphore
-Dedicated nologin account with UMask 0077 shielding database and config files.
-
-</td>
-<td valign="top" width="50%">
-
-### ♻️ Auto TLS Renewal
-Monthly systemd timer renews Kubernetes control-plane certificates automatically.
-
-</td>
-</tr>
-</table>
+* **🔑 Locked-Down SSH** — Disables root login, passwords, and X11 forwarding with MaxAuthTries set to 3.
+* **🛡️ Network &amp; Kernel Tuning** — Enforces rp_filter, tcp_syncookies, and clean panic-recovery reboot timers.
+* **🔒 Hardened Semaphore** — Dedicated nologin account with UMask 0077 shielding database and config files.
+* **♻️ Auto TLS Renewal** — Monthly systemd timer renews Kubernetes control-plane certificates automatically.
 
 ---
 
 <a id="deploy"></a>
 ## 🚀 Quick Start
 
-| Step | Action | Check |
-| :-: | :--- | :--- |
-| **1** | Inspect inventory graph &amp; syntax-check playbooks | Exit code 0 offline |
-| **2** | Run os-baseline.yml &amp; node-hardening.yml | All nodes converged |
-| **3** | Run verify-cluster.yml | All nodes Ready, 0 stuck pods |
+| Step | Details |
+| :--- | :--- |
+| **1 · Inspect inventory graph &amp; syntax-check playbooks** | Exit code 0 offline |
+| **2 · Run os-baseline.yml &amp; node-hardening.yml** | All nodes converged |
+| **3 · Run verify-cluster.yml** | All nodes Ready, 0 stuck pods |
 
 <details>
 <summary>📋 <b>View Syntax-Check &amp; Run Commands</b></summary>

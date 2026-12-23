@@ -46,12 +46,12 @@
 
 Превращает чистые Linux-серверы в **защищённый bare-metal кластер Kubernetes с ролевой изоляцией** для **[onprem-kubernetes-platform ←](https://github.com/devops-arcgeom/onprem-kubernetes-platform/blob/main/README.ru.md)** — повторяемо от первого запуска до расширения.
 
-| Задача | Было | **Стало (измеримый эффект)** |
-| :--- | :--- | :--- |
-| **Потери на туннелях** | VXLAN/IPIP режут MTU и грузят CPU | **Полный 1500 MTU** в L2 через Calico BGP (bird) |
-| **Долгое расширение** | Пересборка кластера под новый сервер | **~2 мин ввод ноды** через ограниченный scale.yml |
-| **Разнобой серверов** | Ручные правки SSH, sysctl и containerd | **100% идемпотентные роли** для всех узлов |
-| **SSH-ключи на ноутбуках** | Локальные запуски без аудита | **Единый Semaphore UI** с RBAC и Key Store |
+| Направление | Результат |
+| :--- | :--- |
+| **Потери на туннелях** | **Полный 1500 MTU** в L2 через Calico BGP (bird) |
+| **Долгое расширение** | **~2 мин ввод ноды** через ограниченный scale.yml |
+| **Разнобой серверов** | **100% идемпотентные роли** для всех узлов |
+| **SSH-ключи на ноутбуках** | **Единый Semaphore UI** с RBAC и Key Store |
 
 > 🏢 Тег: **on-prem** — без привязки к облакам.
 
@@ -60,26 +60,15 @@
 <a id="features"></a>
 ## ✨ Ключевые возможности
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
 ### 🌐 Быстрая сеть Kubernetes
 * **Двусетевой inventory** разделяет management DNS и L2-адреса кластера
 * **Calico BGP + IPVS proxy** с отключёнными VXLAN и IPIP
 * **Split-horizon NodeLocalDNS** стабильно резолвит внутренние зоны
 
-</td>
-<td valign="top" width="50%">
-
 ### 🛡️ Hardening и панель управления
 * **Роль os_baseline:** swap off, модули overlay/br_netfilter, sysctl и chrony
 * **Роль node_hardening:** защита SSH, rp_filter, syncookies и зеркала containerd
 * **Semaphore UI (systemd):** отдельный пользователь, UMask 0077 и лог запусков
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -92,7 +81,7 @@
 4. **Эксплуатируйте через Semaphore UI** с общим аудитом и шифрованным Key Store.
 
 ```mermaid
-flowchart LR
+flowchart TD
     SEM["Semaphore UI\n(RBAC · Key Store)"] --> ANS["Ansible\n(os_baseline · node_hardening)"]
     ANS --> CP["k8s-cp\nControl Plane"]
     ANS --> N["k8s-i1 · k8s-m1 · k8s-w1\nНоды с ролями"]
@@ -104,47 +93,21 @@ flowchart LR
 <a id="security"></a>
 ## 🛡️ Безопасность и надёжность
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
-### 🔑 Закрытый SSH-доступ
-Отключены root-вход, пароли и X11 forwarding; лимит MaxAuthTries равен 3.
-
-</td>
-<td valign="top" width="50%">
-
-### 🛡️ Защита сети и ядра
-Включены rp_filter, tcp_syncookies и автоперезагрузка при kernel panic.
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-### 🔒 Защищённый Semaphore
-Отдельный nologin-аккаунт и UMask 0077 для базы данных и конфигурации.
-
-</td>
-<td valign="top" width="50%">
-
-### ♻️ Автообновление TLS
-Ежемесячный systemd-таймер обновляет сертификаты control-plane автоматически.
-
-</td>
-</tr>
-</table>
+* **🔑 Закрытый SSH-доступ** — Отключены root-вход, пароли и X11 forwarding; лимит MaxAuthTries равен 3.
+* **🛡️ Защита сети и ядра** — Включены rp_filter, tcp_syncookies и автоперезагрузка при kernel panic.
+* **🔒 Защищённый Semaphore** — Отдельный nologin-аккаунт и UMask 0077 для базы данных и конфигурации.
+* **♻️ Автообновление TLS** — Ежемесячный systemd-таймер обновляет сертификаты control-plane автоматически.
 
 ---
 
 <a id="deploy"></a>
 ## 🚀 Быстрый старт
 
-| Шаг | Действие | Проверка |
-| :-: | :--- | :--- |
-| **1** | Проверить граф inventory и синтаксис плейбуков | Код возврата 0 офлайн |
-| **2** | Выполнить os-baseline.yml и node-hardening.yml | Все ноды приведены к эталону |
-| **3** | Выполнить verify-cluster.yml | Все ноды Ready, 0 зависших подов |
+| Шаг | Описание |
+| :--- | :--- |
+| **1 · Проверить граф inventory и синтаксис плейбуков** | Код возврата 0 офлайн |
+| **2 · Выполнить os-baseline.yml и node-hardening.yml** | Все ноды приведены к эталону |
+| **3 · Выполнить verify-cluster.yml** | Все ноды Ready, 0 зависших подов |
 
 <details>
 <summary>📋 <b>Показать команды проверки и запуска</b></summary>
