@@ -3,7 +3,7 @@
 </div>
 
 <div align="left">
-  ⬅️ Назад к <a href="https://github.com/devops-arcgeom/devops-portfolio/blob/main/README.ru.md#track-b"><b>DevOps-портфолио</b></a> &nbsp;·&nbsp; <b>Тег:</b> on-prem &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/onprem-kubernetes-platform/blob/main/README.ru.md"><b>onprem-kubernetes-platform</b></a>
+  ⬅️ Назад к <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md#track-b"><b>DevOps-портфолио</b></a> &nbsp;·&nbsp; <b>Тег:</b> on-prem &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/onprem-kubernetes-platform/blob/main/README.ru.md"><b>onprem-kubernetes-platform</b></a>
 </div>
 
 <div align="center">
@@ -34,7 +34,7 @@
 <p>
   <a href="#deploy"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20БЫСТРЫЙ%20СТАРТ-0066FF?style=for-the-badge" alt="Быстрый старт" /></a>
   <a href="inventory/production/hosts.ini"><img src="https://img.shields.io/badge/СМОТРЕТЬ%20INVENTORY-181717?style=for-the-badge&logo=ansible&logoColor=white" alt="Смотреть inventory" /></a>
-  <a href="https://github.com/devops-arcgeom/devops-portfolio/blob/main/README.ru.md#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ВСЕ%20РЕПО-10B981?style=for-the-badge" alt="Все репо" /></a>
+  <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ВСЕ%20РЕПО-10B981?style=for-the-badge" alt="Все репо" /></a>
 </p>
 
 </div>
@@ -222,14 +222,14 @@ ansible-k8s-automation/
 <div align="center">
 
 <p>
-  <a href="https://github.com/devops-arcgeom/devops-portfolio/blob/main/README.ru.md#track-b">🏠 <b>Назад к портфолио</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md#track-b">🏠 <b>Назад к портфолио</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/devops-arcgeom/onprem-kubernetes-platform/blob/main/README.ru.md"><b>onprem-kubernetes-platform</b></a> &nbsp;·&nbsp;
   <a href="#deploy">запуск</a> &nbsp;·&nbsp;
   <a href="#security">безопасность</a> &nbsp;·&nbsp;
   <a href="#faq">faq</a>
 </p>
 
-<p><b>Часть <a href="https://github.com/devops-arcgeom/devops-portfolio/blob/main/README.ru.md">DevOps-портфолио</a> — Тег: on-prem.</b></p>
+<p><b>Часть <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md">DevOps-портфолио</a> — Тег: on-prem.</b></p>
 
 <p><sub>#Ansible &nbsp;·&nbsp; #Kubespray &nbsp;·&nbsp; #CalicoBGP &nbsp;·&nbsp; #IPVS &nbsp;·&nbsp; #SemaphoreUI</sub></p>
 
