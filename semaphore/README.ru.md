@@ -23,4 +23,4 @@ sudo systemctl enable --now semaphore
 
 * **Минимальные права:** Работает от выделенного пользователя semaphore с UMask 0077 и правами 600 на config.json и database.sqlite.
 * **Изоляция ключей:** Храните SSH-ключи и доступы в шифрованном Key Store Semaphore — никогда не коммитьте секреты в Git.
-* **Сетевой доступ:** Не выставляйте порт 3000 напрямую в интернет — закройте его TLS-прокси или **[cloudflare-zero-trust-edge](https://github.com/devops-arcgeom/cloudflare-zero-trust-edge/blob/main/README.ru.md)**.
+* **Сетевой доступ:** Не выставляйте порт 3000 напрямую в интернет — закройте его TLS-прокси или **[cloudflare-zero-trust-edge](https://github.com/devops-uz-support/cloudflare-zero-trust-edge/blob/main/README.ru.md)**.

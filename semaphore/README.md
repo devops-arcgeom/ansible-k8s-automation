@@ -23,4 +23,4 @@ sudo systemctl enable --now semaphore
 
 * **Least privilege:** Runs as dedicated semaphore user with UMask 0077 and mode 600 on config.json and database.sqlite.
 * **Key Store isolation:** Store SSH keys and inventory credentials in Semaphore's encrypted Key Store — never commit secrets to Git.
-* **Network exposure:** Never expose port 3000 directly to the internet — front it with TLS reverse proxy or **[cloudflare-zero-trust-edge](https://github.com/devops-arcgeom/cloudflare-zero-trust-edge)**.
+* **Network exposure:** Never expose port 3000 directly to the internet — front it with TLS reverse proxy or **[cloudflare-zero-trust-edge](https://github.com/devops-uz-support/cloudflare-zero-trust-edge)**.

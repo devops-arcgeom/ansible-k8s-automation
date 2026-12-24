@@ -3,7 +3,7 @@
 </div>
 
 <div align="left">
-  ⬅️ Back to <a href="https://github.com/devops-arcgeom#track-b"><b>DevOps Portfolio</b></a> &nbsp;·&nbsp; <b>Topic:</b> on-prem &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/onprem-kubernetes-platform"><b>onprem-kubernetes-platform</b></a>
+  ⬅️ Back to <a href="https://github.com/devops-uz-support#track-b"><b>DevOps Portfolio</b></a> &nbsp;·&nbsp; <b>Topic:</b> on-prem &nbsp;·&nbsp; <a href="https://github.com/devops-uz-support/onprem-kubernetes-platform"><b>onprem-kubernetes-platform</b></a>
 </div>
 
 <div align="center">
@@ -34,7 +34,7 @@
 <p>
   <a href="#deploy"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20QUICK%20START-0066FF?style=for-the-badge" alt="Quick Start" /></a>
   <a href="inventory/production/hosts.ini"><img src="https://img.shields.io/badge/INSPECT%20INVENTORY-181717?style=for-the-badge&logo=ansible&logoColor=white" alt="Inspect Inventory" /></a>
-  <a href="https://github.com/devops-arcgeom#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ALL%20REPOS-10B981?style=for-the-badge" alt="All Repos" /></a>
+  <a href="https://github.com/devops-uz-support#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ALL%20REPOS-10B981?style=for-the-badge" alt="All Repos" /></a>
 </p>
 
 </div>
@@ -44,7 +44,7 @@
 <a id="overview"></a>
 ## 💎 Overview &amp; Measured Impact
 
-Turns blank Linux servers into a **hardened, role-isolated bare-metal Kubernetes cluster** powering **[onprem-kubernetes-platform ←](https://github.com/devops-arcgeom/onprem-kubernetes-platform)** — repeatable from day 1 through day-2 scaling.
+Turns blank Linux servers into a **hardened, role-isolated bare-metal Kubernetes cluster** powering **[onprem-kubernetes-platform ←](https://github.com/devops-uz-support/onprem-kubernetes-platform)** — repeatable from day 1 through day-2 scaling.
 
 | Area | Result |
 | :--- | :--- |
@@ -176,7 +176,7 @@ Inside a single L2 domain, Calico BGP routes pod subnets natively without tunnel
 <details>
 <summary><b>Should Semaphore UI port 3000 be exposed publicly?</b></summary>
 
-No — keep it internal or protect it behind **[cloudflare-zero-trust-edge](https://github.com/devops-arcgeom/cloudflare-zero-trust-edge)**.
+No — keep it internal or protect it behind **[cloudflare-zero-trust-edge](https://github.com/devops-uz-support/cloudflare-zero-trust-edge)**.
 
 </details>
 
@@ -185,14 +185,14 @@ No — keep it internal or protect it behind **[cloudflare-zero-trust-edge](http
 <div align="center">
 
 <p>
-  <a href="https://github.com/devops-arcgeom#track-b">🏠 <b>Back to Portfolio</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/devops-arcgeom/onprem-kubernetes-platform"><b>onprem-kubernetes-platform</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/devops-uz-support#track-b">🏠 <b>Back to Portfolio</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/devops-uz-support/onprem-kubernetes-platform"><b>onprem-kubernetes-platform</b></a> &nbsp;·&nbsp;
   <a href="#deploy">quick start</a> &nbsp;·&nbsp;
   <a href="#security">security</a> &nbsp;·&nbsp;
   <a href="#faq">faq</a>
 </p>
 
-<p><b>Part of the <a href="https://github.com/devops-arcgeom">DevOps Portfolio</a> — Topic: on-prem.</b></p>
+<p><b>Part of the <a href="https://github.com/devops-uz-support">DevOps Portfolio</a> — Topic: on-prem.</b></p>
 
 <p><sub>#Ansible &nbsp;·&nbsp; #Kubespray &nbsp;·&nbsp; #CalicoBGP &nbsp;·&nbsp; #IPVS &nbsp;·&nbsp; #SemaphoreUI</sub></p>
 
